@@ -1,21 +1,40 @@
 <template>
   <div class="max-w-6xl mx-auto p-4 space-y-6">
+    <!-- Header dengan Logo Baru & Perubahan Warna Teks -->
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="flex items-center gap-3">
+        <!-- Logo Baru dari folder public menggantikan kotak AD -->
+        <div class="w-12 h-12 rounded-xl bg-white p-1 shadow-md flex items-center justify-center overflow-hidden border border-slate-200">
+          <img src="/logo-astra.png" alt="Logo Astra Daihatsu" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <!-- Teks ASTRA DAIHATSU Berwarna Merah -->
+          <h1 class="font-black text-rose-600 text-base tracking-tight">ASTRA DAIHATSU</h1>
+          <!-- Teks Portal Proses Tunggu KPM Berwarna Hitam -->
+          <span class="block text-[11px] font-bold text-slate-800 uppercase tracking-wider">PORTAL PROSES TUNGGU KPM</span>
+        </div>
+      </div>
+      <div class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700">
+        Dashboard Monitoring KPM
+      </div>
+    </div>
+
     <!-- Filter Unit Kendaraan -->
     <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
       <div>
-        <h2 class="text-lg font-bold text-slate-800">Dashboard Monitoring BBM</h2>
+        <h2 class="text-lg font-bold text-slate-800">Monitoring Pengajuan KPM</h2>
         <p class="text-xs text-slate-500">Analisis rata-rata jarak tempuh & siklus tanggal pengisian</p>
       </div>
       <select
         v-model="selectedPlate"
-        class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50"
+        class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50 outline-none"
       >
         <option value="ALL">Semua Nomor Polisi ({{ uniquePlates.length }} Unit)</option>
         <option v-for="plate in uniquePlates" :key="plate" :value="plate">{{ plate }}</option>
       </select>
     </div>
 
-    <!-- KPI Cards: a. AVG Kilometer Sebelum & Sesudah | b. AVG Tanggal Pengisian -->
+    <!-- KPI Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">a. AVG Pemakaian KM (Sebelum → Sesudah)</span>
@@ -58,6 +77,9 @@
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100 text-sm">
+          <tr v-if="!filteredLogs.length">
+            <td colspan="8" class="p-8 text-center text-slate-400 font-medium">Belum ada data transaksi tercatat.</td>
+          </tr>
           <tr v-for="item in filteredLogs" :key="item.id" class="hover:bg-slate-50">
             <td class="p-4 whitespace-nowrap">{{ formatDate(item.created_at) }}</td>
             <td class="p-4 font-mono font-bold text-slate-800">{{ item.police_number }}</td>
@@ -114,7 +136,6 @@ const filteredLogs = computed(() => {
   return logs.value.filter((l) => l.police_number === selectedPlate.value)
 })
 
-// a. Hitung AVG Pemakaian Kilometer (hanya transaksi yang punya odometer sebelumnya)
 const avgDistance = computed(() => {
   const valid = filteredLogs.value.filter((l) => Number(l.odometer_before) > 0 && Number(l.distance_traveled) > 0)
   if (!valid.length) return 0
@@ -122,7 +143,6 @@ const avgDistance = computed(() => {
   return Math.round(total / valid.length).toLocaleString('id-ID')
 })
 
-// b. Hitung AVG Tanggal / Interval Hari Pengisian
 const avgDaysInterval = computed(() => {
   const valid = filteredLogs.value.filter((l) => l.days_since_last_fill !== null)
   if (!valid.length) return 0

@@ -1,14 +1,15 @@
 ﻿<template>
   <div class="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 font-sans">
     <div class="sm:mx-auto sm:w-full sm:max-w-md text-center">
-      <div class="w-12 h-12 rounded-2xl bg-[#00529C] text-white font-extrabold text-xl flex items-center justify-center mx-auto shadow-md">
-        AD
+      <!-- Ganti kotak AD dengan logo gambar dari folder public -->
+      <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center mx-auto border border-slate-200 overflow-hidden">
+        <img src="/logo-astra.png" alt="Logo Astra Daihatsu" class="w-full h-full object-contain" />
       </div>
       <h2 class="mt-4 text-2xl font-extrabold text-slate-900 tracking-tight">
-        Login Portal KPM (Internal)
+        ASTRA DAIHATSU
       </h2>
-      <p class="mt-1 text-sm text-slate-500">
-        Khusus PIC Wilayah & HRD Head Office
+      <p class="mt-1 text-xs font-bold text-rose-600 uppercase tracking-wider">
+        PORTAL PROSES TUNGGU KPM
       </p>
     </div>
 
@@ -94,7 +95,6 @@ const handleLogin = async () => {
 
     if (profileError) throw profileError
 
-    // Karyawan diarahkan langsung ke halaman utama tracking publik dengan NIK mereka
     if (profile.role === 'pic_wilayah') {
       router.push('/pic-dashboard')
     } else if (profile.role === 'hrd_ho') {

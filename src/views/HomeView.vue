@@ -1,88 +1,100 @@
 <template>
-  <div class="h-[100dvh] w-screen overflow-hidden fixed inset-0 bg-slate-50 flex flex-col justify-between font-sans antialiased select-none">
+  <div class="min-h-[100dvh] bg-slate-50 flex flex-col justify-between font-sans antialiased">
     
-    <!-- Banner Utama dengan Efek Gradient Border Modern (Atas & Bawah) -->
-    <div class="w-full pt-3 sm:pt-4 shrink-0 flex flex-col items-center">
-      <!-- Garis Gradasi Atas -->
-      <div class="w-full max-w-lg h-[3px] bg-gradient-to-r from-transparent via-rose-500 to-transparent opacity-80 mb-1.5"></div>
+    <!-- Konten Utama (Centered Vertikal & Horizontal) -->
+    <main class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-8 flex flex-col items-center justify-center">
       
-      <!-- Kontainer Gambar Banner -->
-      <div class="w-full max-w-lg px-3">
-        <div class="w-full h-24 sm:h-36 md:h-44 relative overflow-hidden rounded-2xl shadow-md border border-slate-200/60 bg-white">
+      <!-- Banner Utama -->
+      <div class="w-full mb-8">
+        <div class="w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg shadow-slate-300/60 border border-slate-200/80 bg-white">
           <img 
             src="/astradaihatsu-2172x724.png" 
-            alt="Astra Daihatsu Banner" 
-            class="w-full h-full object-cover object-center" 
+            alt="Astra Daihatsu Kredit Kepemilikan Motor" 
+            class="w-full h-auto object-cover block"
           />
         </div>
       </div>
 
-      <!-- Garis Gradasi Bawah -->
-      <div class="w-full max-w-lg h-[3px] bg-gradient-to-r from-transparent via-blue-600 to-transparent opacity-80 mt-1.5"></div>
-    </div>
+      <!-- Judul & Subjudul Portal -->
+      <div class="text-center space-y-2 mb-7 max-w-md mx-auto">
+        <span class="block text-[11px] sm:text-xs font-extrabold text-rose-600 uppercase tracking-widest">
+          PORTAL PROSES TUNGGU KPM
+        </span>
+        <h1 class="text-xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          Cek Status Pengajuan KPM Anda
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
+          Masukkan <strong class="text-slate-700 font-bold">NIK Karyawan</strong> atau <strong class="text-slate-700 font-bold">Nomor Registrasi KPM</strong> untuk memantau status secara real-time.
+        </p>
+      </div>
 
-    <!-- Konten Utama di Tengah Secara Presisi -->
-    <div class="flex-1 w-full max-w-md mx-auto flex flex-col items-center justify-center px-4 sm:px-6 my-auto">
-      <div class="w-full space-y-3 sm:space-y-4">
-        
-        <!-- Bagian Judul & Deskripsi -->
-        <div class="text-center space-y-1 sm:space-y-2">
-          <p class="text-[10px] sm:text-xs font-bold text-rose-600 uppercase tracking-widest">
-            PORTAL PROSES TUNGGU KPM
-          </p>
-          <h1 class="text-base sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
-            Cek Status Pengajuan KPM Anda
-          </h1>
-          <p class="text-[11px] sm:text-sm text-slate-500 max-w-sm mx-auto leading-relaxed">
-            Masukkan <span class="font-semibold text-slate-700">NIK Karyawan</span> atau <span class="font-semibold text-slate-700">Nomor Registrasi KPM</span> untuk memantau status secara real-time.
-          </p>
-        </div>
-
-        <!-- Kotak Form Pencarian -->
-        <form @submit.prevent="handleCheckStatus" class="bg-white p-4 sm:p-5 shadow-xl shadow-slate-200/50 border border-slate-200/80 rounded-3xl space-y-3">
-          <div class="relative flex items-center">
-            <span class="absolute left-4 text-slate-400 text-sm">
-              🔍
-            </span>
+      <!-- Kotak Pencarian -->
+      <div class="w-full max-w-md bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50">
+        <form @submit.prevent="handleSearch" class="space-y-4">
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
             <input
               v-model.trim="searchQuery"
               type="text"
               placeholder="Contoh: 20240199 atau KPM-2026-001"
               required
-              class="w-full pl-11 pr-4 py-2.5 sm:py-3 text-xs sm:text-sm border border-slate-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent bg-slate-50/50 transition-all font-mono"
+              class="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm font-mono font-semibold text-slate-800 bg-slate-50/50 border border-slate-200 rounded-2xl focus:outline-none focus:bg-white focus:border-[#00529C] focus:ring-2 focus:ring-blue-900/10 transition-all placeholder:text-slate-400"
             />
           </div>
+
           <button
             type="submit"
-            class="w-full py-2.5 sm:py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold text-white bg-[#00529C] hover:bg-blue-800 transition-all shadow-md shadow-blue-900/20 cursor-pointer active:scale-[0.99]"
+            class="w-full py-3.5 px-6 rounded-2xl text-xs sm:text-sm font-extrabold text-white bg-[#00529C] hover:bg-blue-800 active:scale-[0.99] transition-all shadow-md shadow-blue-900/20 cursor-pointer"
           >
             Cek Status
           </button>
         </form>
-
       </div>
-    </div>
 
-    <!-- Footer Tetap di Bawah -->
-    <footer class="py-2.5 sm:py-3 text-center border-t border-slate-200/60 bg-white/50 backdrop-blur-sm shrink-0">
+    </main>
+
+    <!-- Footer Halaman Utama -->
+    <footer class="py-4 text-center border-t border-slate-200/60 bg-white/50 space-y-1">
       <p class="text-[10px] sm:text-[11px] font-medium text-slate-500">
         © 2026 Fathin Fikry dev. All rights reserved.
       </p>
+      <!-- Tautan Login Khusus PIC & HRD -->
+      <div>
+        <router-link to="/login" class="text-[10px] font-semibold text-slate-400 hover:text-[#00529C] transition-all">
+          🔒 Masuk sebagai PIC / HRD
+        </router-link>
+      </div>
     </footer>
 
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, onMounted } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 
 const router = useRouter()
+const route = useRoute()
 const searchQuery = ref('')
 
-const handleCheckStatus = () => {
-  if (!searchQuery.value) return
-  // Mengarahkan ke halaman hasil pencarian/tracking publik dengan membawa parameter NIK atau No Registrasi
-  router.push({ path: '/tracking', query: { q: searchQuery.value } })
+// Jika ada parameter ?nik= di URL (misalnya redirect dari akun non-PIC/HRD), otomatis arahkan ke /tracking
+onMounted(() => {
+  if (route.query.nik) {
+    router.push({ path: '/tracking', query: { q: String(route.query.nik).trim() } })
+  }
+})
+
+const handleSearch = () => {
+  const cleanQuery = searchQuery.value.trim()
+  if (!cleanQuery) return
+
+  router.push({
+    path: '/tracking',
+    query: { q: cleanQuery }
+  })
 }
 </script>

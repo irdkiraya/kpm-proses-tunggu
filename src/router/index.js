@@ -1,14 +1,18 @@
 ﻿import { createRouter, createWebHistory } from 'vue-router'
-import TrackingView from '../views/TrackingView.vue'
+import HomeView from '../views/HomeView.vue'
 import LoginView from '../views/LoginView.vue'
-import PicDashboardView from '../views/PicDashboardView.vue'
-import HoApprovalView from '../views/HoApprovalView.vue'
 
 const routes = [
-  { path: '/', name: 'Tracking', component: TrackingView },
-  { path: '/login', name: 'Login', component: LoginView },
-  { path: '/pic-dashboard', name: 'PicDashboard', component: PicDashboardView },
-  { path: '/ho-approval', name: 'HoApproval', component: HoApprovalView }
+  {
+    path: '/',
+    name: 'home',
+    component: HomeView
+  },
+  {
+    path: '/login',
+    name: 'login',
+    component: LoginView
+  }
 ]
 
 const router = createRouter({

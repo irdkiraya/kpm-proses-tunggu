@@ -50,11 +50,15 @@
         <div class="border-b border-slate-100 pb-4 flex flex-wrap justify-between items-center gap-2">
           <div>
             <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nama Karyawan</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">{{ trackingData.employee_name || '-' }}</h2>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+              {{ trackingData[DB_CONFIG.colName] || '-' }}
+            </h2>
           </div>
           <div class="text-right">
             <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">NIK / Registrasi</span>
-            <p class="text-xs sm:text-sm font-mono font-bold text-slate-700">{{ trackingData.nik || trackingData.registration_number }}</p>
+            <p class="text-xs sm:text-sm font-mono font-bold text-slate-700">
+              {{ trackingData[DB_CONFIG.colNik] || trackingData[DB_CONFIG.colRegNumber] || '-' }}
+            </p>
           </div>
         </div>
 
@@ -62,15 +66,21 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
             <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Status Approval HRD</span>
-            <p class="text-xs sm:text-sm font-bold text-blue-600">{{ trackingData.hrd_status || 'Menunggu Verifikasi' }}</p>
+            <p class="text-xs sm:text-sm font-bold text-blue-600">
+              {{ trackingData[DB_CONFIG.colHrdStatus] || 'Menunggu Verifikasi' }}
+            </p>
           </div>
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
             <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nomor Antrean</span>
-            <p class="text-xs sm:text-sm font-bold text-slate-800 font-mono">{{ trackingData.queue_number || '-' }}</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 font-mono">
+              {{ trackingData[DB_CONFIG.colQueueNumber] || '-' }}
+            </p>
           </div>
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1 sm:col-span-2">
             <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Estimasi Bulan Proses ke Dealer</span>
-            <p class="text-xs sm:text-sm font-extrabold text-emerald-600">{{ trackingData.estimated_month || 'Dalam Penjadwalan' }}</p>
+            <p class="text-xs sm:text-sm font-extrabold text-emerald-600">
+              {{ trackingData[DB_CONFIG.colEstimatedMonth] || 'Dalam Penjadwalan' }}
+            </p>
           </div>
         </div>
 
@@ -103,6 +113,20 @@ import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { supabase } from '../supabase'
 
+// =========================================================================
+// PENGATURAN NAMA TABEL & KOLOM SUPABASE (Ubah sesuai database asli Anda)
+// =========================================================================
+const DB_CONFIG = {
+  tableName: 'NAMA_TABEL_ASLI_ANDA',      // Contoh: 'kpm_submissions' atau 'pengajuan_kpm'
+  colNik: 'nik',                          // Nama kolom NIK di Supabase
+  colRegNumber: 'registration_number',    // Nama kolom Nomor Registrasi di Supabase
+  colName: 'employee_name',               // Nama kolom Nama Karyawan di Supabase
+  colHrdStatus: 'hrd_status',             // Nama kolom Status Approval HRD di Supabase
+  colQueueNumber: 'queue_number',         // Nama kolom Nomor Antrean di Supabase
+  colEstimatedMonth: 'estimated_month'    // Nama kolom Estimasi Bulan Proses di Supabase
+}
+// =========================================================================
+
 const route = useRoute()
 const loading = ref(true)
 const trackingData = ref(null)
@@ -118,9 +142,9 @@ onMounted(async () => {
 
   try {
     const { data, error } = await supabase
-      .from('kpm_submissions')
+      .from(DB_CONFIG.tableName)
       .select('*')
-      .or(`nik.eq.${queryParam},registration_number.eq.${queryParam}`)
+      .or(`${DB_CONFIG.colNik}.eq.${queryParam},${DB_CONFIG.colRegNumber}.eq.${queryParam}`)
       .maybeSingle()
 
     if (error) throw error
@@ -131,8 +155,8 @@ onMounted(async () => {
       trackingData.value = data
     }
   } catch (err) {
-    console.error('Supabase error:', err)
-    errorMsg.value = 'Terjadi kesalahan saat mengambil data dari database.'
+    console.error('Supabase error:', err.message)
+    errorMsg.value = `Gagal memuat data: ${err.message}`
   } finally {
     loading.value = false
   }

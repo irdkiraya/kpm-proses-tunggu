@@ -21,11 +21,12 @@
           <div v-for="item in listPengajuan" :key="item.id" class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex justify-between items-center">
             <div>
               <p class="text-xs font-bold text-[#00529C]">{{ item.no_registrasi || item.id }}</p>
-              <h3 class="text-sm font-bold text-slate-800">{{ item.nama_karyawan }} - {{ item.unit_motor }}</h3>
-              <p class="text-xs text-slate-500">Cabang: {{ item.cabang }} | Tenor: {{ item.tenor }} Bulan</p>
+              <!-- Disesuaikan dengan nama kolom nik_karyawan & tipe_motor di Supabase -->
+              <h3 class="text-sm font-bold text-slate-800">{{ item.nama_karyawan }} - {{ item.tipe_motor }}</h3>
+              <p class="text-xs text-slate-500">Cabang: {{ item.cabang }} | Status HRD: {{ item.status_hrd || 'Menunggu Verifikasi' }}</p>
             </div>
             <span class="px-3 py-1 text-xs font-bold rounded-full bg-blue-100 text-blue-800">
-              {{ item.status || 'Sedang Diproses' }}
+              {{ item.status_hrd || 'Sedang Diproses' }}
             </span>
           </div>
         </div>
@@ -58,10 +59,11 @@ const loadData = async () => {
       .single()
 
     if (profile && profile.nik) {
+      // Disesuaikan menggunakan kolom nik_karyawan
       const { data } = await supabase
         .from('pengajuan_kpm')
         .select('*')
-        .eq('nik', profile.nik)
+        .eq('nik_karyawan', profile.nik)
 
       listPengajuan.value = data || []
     }

@@ -1,16 +1,16 @@
 <template>
   <div class="min-h-screen bg-slate-50 flex flex-col items-center justify-start py-8 px-4 sm:px-6 lg:px-8 font-sans antialiased">
-    <!-- Kontainer Utama dengan Lebar Maksimal yang Elegan -->
+    <!-- Kontainer Utama -->
     <div class="w-full max-w-lg mx-auto space-y-6">
       
       <!-- Banner Logo dari folder public -->
       <div class="w-full flex justify-center mb-2">
-        <div class="w-full max-w-[280px] sm:max-w-[320px] overflow-hidden rounded-2xl shadow-sm border border-slate-200/60 bg-white p-2">
+        <div class="w-full max-w-[260px] sm:max-w-[300px] overflow-hidden rounded-2xl shadow-sm border border-slate-200/60 bg-white p-2">
           <img src="/astradaihatsu-2172x724.png" alt="Astra Daihatsu" class="w-full h-auto object-contain" />
         </div>
       </div>
 
-      <!-- Bagian Judul (Centered & Responsive Font) -->
+      <!-- Bagian Judul (Centered & Responsive) -->
       <div class="text-center space-y-2 px-2">
         <p class="text-[11px] sm:text-xs font-bold text-rose-600 uppercase tracking-widest">
           PORTAL PROSES TUNGGU KPM
@@ -24,9 +24,9 @@
       </div>
 
       <!-- Kotak Pencarian / Form -->
-      <div class="bg-white p-4 sm:p-6 shadow-xl shadow-slate-200/50 border border-slate-200/80 rounded-3xl space-y-4">
+      <div class="bg-white p-5 sm:p-6 shadow-xl shadow-slate-200/50 border border-slate-200/80 rounded-3xl space-y-4">
         <div class="relative flex items-center">
-          <span class="absolute left-4 text-slate-400 text-base">
+          <span class="absolute left-4 text-slate-400 text-sm">
             🔍
           </span>
           <input
@@ -43,7 +43,7 @@
         </button>
       </div>
 
-      <!-- Footer / Hak Cipta Ringkas -->
+      <!-- Footer / Hak Cipta -->
       <div class="text-center pt-2">
         <p class="text-[11px] text-slate-400 font-medium">
           © 2026 Astra Daihatsu • Sistem Monitoring KPM Internal
@@ -55,5 +55,5 @@
 </template>
 
 <script setup>
-// Logika halaman pencarian publik Anda tetap dapat diletakkan di sini sesuai kebutuhan
+// Logika halaman pencarian publik
 </script>

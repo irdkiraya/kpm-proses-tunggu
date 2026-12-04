@@ -1,14 +1,15 @@
 ﻿<template>
   <div class="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 font-sans">
     <div class="sm:mx-auto sm:w-full sm:max-w-md text-center">
-      <!-- Logo Gambar dari Folder Public -->
-      <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center mx-auto border border-slate-200 overflow-hidden">
+      <!-- Logo Diperbesar & Proporsional -->
+      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white p-2.5 shadow-lg flex items-center justify-center mx-auto border border-slate-200/80 overflow-hidden">
         <img src="/logo-astra.png" alt="Logo Astra Daihatsu" class="w-full h-full object-contain" />
       </div>
-      <h2 class="mt-4 text-2xl font-extrabold text-slate-900 tracking-tight">
+      <!-- Tulisan Astra Daihatsu Warna Biru Khas Astra International & Dipertegas -->
+      <h2 class="mt-5 text-2xl sm:text-3xl font-black text-[#00529C] tracking-tight">
         ASTRA DAIHATSU
       </h2>
-      <p class="mt-1 text-xs font-bold text-rose-600 uppercase tracking-wider">
+      <p class="mt-1 text-xs font-bold text-rose-600 uppercase tracking-widest">
         PORTAL PROSES TUNGGU KPM
       </p>
     </div>

@@ -1,7 +1,7 @@
 ﻿<template>
   <div class="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 font-sans">
     <div class="sm:mx-auto sm:w-full sm:max-w-md text-center">
-      <!-- Ganti kotak AD dengan logo gambar dari folder public -->
+      <!-- Logo Gambar dari Folder Public -->
       <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center mx-auto border border-slate-200 overflow-hidden">
         <img src="/logo-astra.png" alt="Logo Astra Daihatsu" class="w-full h-full object-contain" />
       </div>
@@ -21,7 +21,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
               Email Akun
             </label>
             <input
@@ -29,27 +29,27 @@
               type="email"
               placeholder="contoh: dki@kpm.com atau hrd@kpm.com"
               required
-              class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#00529C]"
+              class="w-full px-4 py-3 text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#00529C] focus:ring-2 focus:ring-blue-900/10 transition-all placeholder:text-slate-400"
             />
           </div>
 
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
               Password
             </label>
             <input
               v-model="password"
               type="password"
-              placeholder="••••"
+              placeholder="••••••••"
               required
-              class="w-full px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-[#00529C]"
+              class="w-full px-4 py-3 text-sm font-semibold text-slate-800 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#00529C] focus:ring-2 focus:ring-blue-900/10 transition-all placeholder:text-slate-400"
             />
           </div>
 
           <button
             type="submit"
             :disabled="loading"
-            class="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-[#00529C] hover:bg-blue-800 disabled:bg-slate-400 transition-all shadow-sm cursor-pointer"
+            class="w-full py-3 px-4 rounded-xl text-sm font-extrabold text-white bg-[#00529C] hover:bg-blue-800 disabled:bg-slate-400 transition-all shadow-md shadow-blue-900/20 cursor-pointer"
           >
             <span>{{ loading ? 'Memverifikasi...' : 'Masuk ke Portal' }}</span>
           </button>

@@ -3,30 +3,33 @@
     
     <!-- Header / Banner Edge-to-Edge -->
     <header class="w-full bg-white border-b border-slate-200 shadow-sm shrink-0">
-      <div class="w-full relative h-28 sm:h-36 overflow-hidden bg-slate-900 flex items-center justify-center">
+      <div class="w-full relative h-32 sm:h-40 overflow-hidden bg-slate-900 flex items-center justify-between px-4 sm:px-8">
         <!-- Banner Gambar Membentang Full (Edge-to-Edge) -->
         <img 
           src="/astradaihatsu-2172x724.png" 
           alt="Astra Daihatsu Banner" 
-          class="w-full h-full object-cover opacity-90"
+          class="absolute inset-0 w-full h-full object-cover opacity-85"
         />
-        <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent flex items-center justify-between px-4 sm:px-8">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow-md border border-slate-200 flex items-center justify-center overflow-hidden">
-              <img src="/logo-astra.png" alt="Logo" class="w-full h-full object-contain" />
-            </div>
-            <div>
-              <h1 class="font-extrabold text-white text-sm sm:text-lg tracking-wide uppercase drop-shadow">ASTRA DAIHATSU</h1>
-              <span class="block text-[11px] font-bold text-rose-400 uppercase tracking-widest drop-shadow">STATUS PENGAJUAN KPM</span>
-            </div>
-          </div>
-          <router-link 
-            to="/" 
-            class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold backdrop-blur-md transition-all shadow-sm"
-          >
-            ← Kembali
-          </router-link>
+        <!-- Efek Gradasi Overlay Supaya Teks Kontras & Dinamis -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/60"></div>
+
+        <!-- Teks Informasi Header (Tanpa Kotak Putih & Logo) -->
+        <div class="relative z-10 flex flex-col justify-center items-center text-center w-full py-2">
+          <h1 class="font-black text-white text-base sm:text-2xl tracking-wider uppercase drop-shadow-md">
+            ASTRA DAIHATSU
+          </h1>
+          <span class="block text-xs sm:text-sm font-extrabold text-rose-400 uppercase tracking-widest mt-1 drop-shadow-md">
+            STATUS PENGAJUAN KPM
+          </span>
         </div>
+
+        <!-- Tombol Kembali di Pojok Kanan Atas -->
+        <router-link 
+          to="/" 
+          class="absolute right-4 top-4 z-20 px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold backdrop-blur-md transition-all shadow-sm"
+        >
+          ← Kembali
+        </router-link>
       </div>
     </header>
 

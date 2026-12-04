@@ -57,7 +57,23 @@
           <div class="text-right">
             <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">NIK / Registrasi</span>
             <p class="text-xs sm:text-sm font-mono font-bold text-slate-700">
-              {{ trackingData[DB_CONFIG.colNik] || trackingData[DB_CONFIG.colRegNumber] || '-' }}
+              {{ trackingData[DB_CONFIG.colNik] || '-' }} / {{ trackingData[DB_CONFIG.colRegNumber] || '-' }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Detail Cabang & Unit -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Cabang / Wilayah</span>
+            <p class="text-xs sm:text-sm font-bold text-slate-800">
+              {{ trackingData[DB_CONFIG.colBranch] || '-' }}
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tipe Motor</span>
+            <p class="text-xs sm:text-sm font-bold text-slate-800">
+              {{ trackingData[DB_CONFIG.colMotorType] || '-' }}
             </p>
           </div>
         </div>
@@ -114,16 +130,18 @@ import { useRoute } from 'vue-router'
 import { supabase } from '../supabase'
 
 // =========================================================================
-// PENGATURAN NAMA TABEL & KOLOM SUPABASE (Ubah sesuai database asli Anda)
+// PENGATURAN NAMA TABEL & KOLOM SUPABASE (Sesuai tabel pengajuan_kpm)
 // =========================================================================
 const DB_CONFIG = {
-  tableName: 'ISI_NAMA_TABEL_DARI_SUPABASE', // Contoh: 'pengajuan_kpm'
-  colNik: 'nik',                             // Sesuaikan dengan nama kolom NIK di tabel
-  colRegNumber: 'registration_number',       // Sesuaikan dengan nama kolom No Registrasi
-  colName: 'employee_name',                  // Sesuaikan dengan nama kolom Nama Karyawan
-  colHrdStatus: 'hrd_status',                // Sesuaikan dengan nama kolom Status HRD
-  colQueueNumber: 'queue_number',            // Sesuaikan dengan nama kolom No Antrean
-  colEstimatedMonth: 'estimated_month'       // Sesuaikan dengan nama kolom Estimasi Bulan
+  tableName: 'pengajuan_kpm',
+  colNik: 'nik_karyawan',               // Sesuai kolom nik_karyawan di tabel
+  colRegNumber: 'no_registrasi',        // Sesuai kolom no_registrasi di tabel
+  colName: 'nama_karyawan',             // Sesuai kolom nama_karyawan di tabel
+  colBranch: 'cabang',                  // Sesuai kolom cabang di tabel
+  colMotorType: 'tipe_motor',           // Cek apakah di tabel bernama tipe_motor
+  colHrdStatus: 'status_hrd',           // Cek nama kolom status di tabel (misal: status_approval / status_hrd)
+  colQueueNumber: 'no_antrean',         // Cek nama kolom nomor antrean di tabel (misal: nomor_antrean / no_antrean)
+  colEstimatedMonth: 'estimasi_bulan'   // Cek nama kolom estimasi bulan di tabel (misal: estimasi_proses / estimasi_bulan)
 }
 // =========================================================================
 
@@ -133,7 +151,9 @@ const trackingData = ref(null)
 const errorMsg = ref('')
 
 onMounted(async () => {
-  const queryParam = route.query.q || route.query.nik
+  const rawParam = route.query.q || route.query.nik
+  const queryParam = rawParam ? String(rawParam).trim() : ''
+
   if (!queryParam) {
     errorMsg.value = 'Nomor NIK atau Registrasi tidak ditemukan pada tautan.'
     loading.value = false

@@ -3,7 +3,7 @@
     
     <!-- Header / Banner Edge-to-Edge -->
     <header class="w-full bg-white border-b border-slate-200 shadow-sm shrink-0">
-      <div class="w-full relative h-32 sm:h-40 overflow-hidden bg-slate-900 flex items-center justify-between px-4 sm:px-8">
+      <div class="w-full relative h-32 sm:h-40 overflow-hidden bg-slate-900 flex items-center px-4 sm:px-8">
         <!-- Banner Gambar Membentang Full (Edge-to-Edge) -->
         <img 
           src="/astradaihatsu-2172x724.png" 
@@ -11,14 +11,11 @@
           class="absolute inset-0 w-full h-full object-cover opacity-85"
         />
         <!-- Efek Gradasi Overlay Supaya Teks Kontras & Dinamis -->
-        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/60"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
 
-        <!-- Teks Informasi Header (Tanpa Kotak Putih & Logo) -->
-        <div class="relative z-10 flex flex-col justify-center items-center text-center w-full py-2">
-          <h1 class="font-black text-white text-base sm:text-2xl tracking-wider uppercase drop-shadow-md">
-            ASTRA DAIHATSU
-          </h1>
-          <span class="block text-xs sm:text-sm font-extrabold text-rose-400 uppercase tracking-widest mt-1 drop-shadow-md">
+        <!-- Teks Informasi Header (Hanya Status Pengajuan KPM di Kiri Bawah) -->
+        <div class="relative z-10 flex flex-col justify-end h-full pb-4 sm:pb-5 w-full">
+          <span class="block text-sm sm:text-lg font-black text-rose-400 uppercase tracking-widest drop-shadow-lg">
             STATUS PENGAJUAN KPM
           </span>
         </div>

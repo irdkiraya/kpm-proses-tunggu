@@ -39,24 +39,26 @@
         </div>
 
         <!-- Kotak Form Pencarian -->
-        <div class="bg-white p-4 sm:p-5 shadow-xl shadow-slate-200/50 border border-slate-200/80 rounded-3xl space-y-3">
+        <form @submit.prevent="handleCheckStatus" class="bg-white p-4 sm:p-5 shadow-xl shadow-slate-200/50 border border-slate-200/80 rounded-3xl space-y-3">
           <div class="relative flex items-center">
             <span class="absolute left-4 text-slate-400 text-sm">
               🔍
             </span>
             <input
+              v-model.trim="searchQuery"
               type="text"
               placeholder="Contoh: 20240199 atau KPM-2026-001"
+              required
               class="w-full pl-11 pr-4 py-2.5 sm:py-3 text-xs sm:text-sm border border-slate-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent bg-slate-50/50 transition-all font-mono"
             />
           </div>
           <button
-            type="button"
+            type="submit"
             class="w-full py-2.5 sm:py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold text-white bg-[#00529C] hover:bg-blue-800 transition-all shadow-md shadow-blue-900/20 cursor-pointer active:scale-[0.99]"
           >
             Cek Status
           </button>
-        </div>
+        </form>
 
       </div>
     </div>
@@ -72,5 +74,15 @@
 </template>
 
 <script setup>
-// Logika halaman pencarian publik
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+const searchQuery = ref('')
+
+const handleCheckStatus = () => {
+  if (!searchQuery.value) return
+  // Mengarahkan ke halaman hasil pencarian/tracking publik dengan membawa parameter NIK atau No Registrasi
+  router.push({ path: '/tracking', query: { q: searchQuery.value } })
+}
 </script>

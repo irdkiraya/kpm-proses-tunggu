@@ -121,12 +121,18 @@ onMounted(async () => {
       .from('kpm_submissions')
       .select('*')
       .or(`nik.eq.${queryParam},registration_number.eq.${queryParam}`)
-      .single()
+      .maybeSingle()
 
     if (error) throw error
-    trackingData.value = data
+
+    if (!data) {
+      errorMsg.value = `Data pengajuan dengan NIK / Registrasi "${queryParam}" tidak ditemukan.`
+    } else {
+      trackingData.value = data
+    }
   } catch (err) {
-    errorMsg.value = 'Data pengajuan dengan NIK atau Nomor Registrasi tersebut tidak ditemukan.'
+    console.error('Supabase error:', err)
+    errorMsg.value = 'Terjadi kesalahan saat mengambil data dari database.'
   } finally {
     loading.value = false
   }

@@ -127,10 +127,11 @@
                 {{ selected.nama_karyawan }} ({{ selected.nik_karyawan }})
               </h2>
               <p class="text-xs text-slate-500">
-                Cabang {{ selected.cabang }} • {{ selected.tipe_motor }} ({{ selected.tenor }} Bulan)
+                Cabang {{ selected.cabang }} • {{ selected.tipe_motor }} ({{ selected.tenor || 12 }} Bulan)
               </p>
             </div>
             <a
+              v-if="selected.dokumen_pdf_url"
               :href="selected.dokumen_pdf_url"
               target="_blank"
               class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00529C] bg-blue-50 hover:bg-blue-100 px-3.5 py-2 rounded-xl transition-colors self-start"
@@ -145,12 +146,14 @@
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
               Pratinjau Dokumen Persyaratan (PDF)
             </label>
-            <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-100 h-72">
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-100 h-72 flex items-center justify-center">
               <iframe
+                v-if="selected.dokumen_pdf_url"
                 :src="selected.dokumen_pdf_url"
                 class="w-full h-full"
                 title="Dokumen KPM"
               ></iframe>
+              <p v-else class="text-xs text-slate-400 font-medium">Tidak ada lampiran dokumen PDF pada pengajuan ini.</p>
             </div>
           </div>
 
@@ -255,7 +258,7 @@ import {
   PenTool,
   CheckCircle2,
   XCircle
-} from '@lucide/vue'
+} from 'lucide-vue-next'
 
 const router = useRouter()
 const profile = ref(null)
@@ -349,7 +352,6 @@ const approvePengajuan = async () => {
 
     const { data: urlData } = supabase.storage.from('kpm-files').getPublicUrl(fileName)
 
-    // Simpan nomor antrean yang diverifikasi HRD beserta status approved dan TTD
     const { error: updateErr } = await supabase
       .from('pengajuan_kpm')
       .update({

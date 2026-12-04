@@ -1,12 +1,13 @@
 ﻿<template>
   <div class="min-h-screen bg-slate-50 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8 font-sans">
     <div class="sm:mx-auto sm:w-full sm:max-w-md text-center">
-      <!-- Logo Dibuat Lebih Proporsional & Mengisi Kotak -->
-      <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white p-3 shadow-lg flex items-center justify-center mx-auto border border-slate-200/80 overflow-hidden">
-        <img src="/logo-astra.png" alt="Logo Astra Daihatsu" class="w-full h-full object-contain scale-110" />
+      <!-- Kotak putih dihilangkan, logo langsung tampil besar, proporsional, dan dinamis -->
+      <div class="flex items-center justify-center mx-auto mb-2">
+        <img src="/logo-astra.png" alt="Logo Astra Daihatsu" class="w-44 sm:w-56 h-auto object-contain drop-shadow-sm" />
       </div>
-      <!-- Tulisan Astra Daihatsu Biru Khas Astra International dengan jarak lebih rapat -->
-      <h2 class="mt-3 text-2xl sm:text-3xl font-black text-[#00529C] tracking-tight">
+      
+      <!-- Tulisan Astra Daihatsu Biru Khas Astra International -->
+      <h2 class="text-2xl sm:text-3xl font-black text-[#00529C] tracking-tight">
         ASTRA DAIHATSU
       </h2>
       <p class="mt-0.5 text-xs font-bold text-rose-600 uppercase tracking-widest">

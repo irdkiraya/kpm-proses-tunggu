@@ -21,8 +21,7 @@
           @click="handleLogout"
           class="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg transition-colors cursor-pointer"
         >
-          <LogOut class="w-4 h-4" />
-          <span>Keluar</span>
+          <span>🚪 Keluar</span>
         </button>
       </div>
     </header>
@@ -34,7 +33,7 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-sm font-extrabold text-slate-900">Daftar Pengajuan Masuk</h2>
-            <!-- Dropdown Filter dengan Tambahan Opsi Proses Antrean -->
+            <!-- Dropdown Filter -->
             <select
               v-model="filterStatus"
               class="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 font-semibold text-slate-700 focus:outline-none"
@@ -97,7 +96,7 @@
           v-if="!selected"
           class="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm h-full flex flex-col items-center justify-center min-h-[400px]"
         >
-          <FileSearch class="w-12 h-12 text-slate-300 mb-3" />
+          <span class="text-3xl mb-3">🔍</span>
           <h3 class="font-bold text-slate-700 text-base">Pilih Pengajuan untuk Diverifikasi</h3>
           <p class="text-xs text-slate-400 mt-1 max-w-sm">
             Klik salah satu nama karyawan di daftar sebelah kiri untuk memeriksa berkas PDF, mengatur nomor antrean, dan membubuhkan tanda tangan persetujuan.
@@ -112,7 +111,6 @@
                 <span class="text-xs font-mono font-bold text-[#00529C] bg-blue-50 px-2.5 py-1 rounded">
                   {{ selected.no_registrasi }}
                 </span>
-                <!-- Input / Badge No Antrean yang diverifikasi HRD -->
                 <div class="flex items-center gap-1.5 bg-amber-50 px-2.5 py-1 rounded border border-amber-200">
                   <span class="text-[11px] font-bold text-amber-800">No. Antrean:</span>
                   <input
@@ -136,8 +134,7 @@
               target="_blank"
               class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00529C] bg-blue-50 hover:bg-blue-100 px-3.5 py-2 rounded-xl transition-colors self-start"
             >
-              <ExternalLink class="w-3.5 h-3.5" />
-              Buka PDF di Tab Baru
+              🔗 Buka PDF di Tab Baru
             </a>
           </div>
 
@@ -157,14 +154,13 @@
             </div>
           </div>
 
-          <!-- Panel Aksi: Jika Status Masih Verifikasi / Proses Antrean -->
+          <!-- Panel Aksi -->
           <div v-if="selected.status === 'verifikasi' || selected.status === 'antrean'" class="space-y-5 pt-2">
             <!-- Kanvas Tanda Tangan Digital -->
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <label class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                  <PenTool class="w-3.5 h-3.5 text-[#00529C]" />
-                  Tanda Tangan Digital HRD HO
+                  ✍️ Tanda Tangan Digital HRD HO
                 </label>
                 <button
                   type="button"
@@ -202,8 +198,7 @@
                 :disabled="processing"
                 class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
-                <CheckCircle2 class="w-4 h-4" />
-                <span>{{ processing ? 'Memproses...' : 'Approve, Simpan Antrean & TTD' }}</span>
+                <span>✅ {{ processing ? 'Memproses...' : 'Approve, Simpan Antrean & TTD' }}</span>
               </button>
 
               <button
@@ -211,8 +206,7 @@
                 :disabled="processing"
                 class="py-2.5 px-5 rounded-xl bg-red-50 hover:bg-red-100 text-[#E60012] border border-red-200 font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
-                <XCircle class="w-4 h-4" />
-                <span>Tolak Pengajuan</span>
+                <span>❌ Tolak Pengajuan</span>
               </button>
             </div>
           </div>
@@ -251,14 +245,6 @@ import { ref, computed, onMounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import SignaturePad from 'signature_pad'
 import { supabase } from '../supabase'
-import {
-  LogOut,
-  FileSearch,
-  ExternalLink,
-  PenTool,
-  CheckCircle2,
-  XCircle
-} from 'lucide-vue-next'
 
 const router = useRouter()
 const profile = ref(null)

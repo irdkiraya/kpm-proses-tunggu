@@ -117,13 +117,13 @@ import { supabase } from '../supabase'
 // PENGATURAN NAMA TABEL & KOLOM SUPABASE (Ubah sesuai database asli Anda)
 // =========================================================================
 const DB_CONFIG = {
-  tableName: 'NAMA_TABEL_ASLI_ANDA',      // Contoh: 'kpm_submissions' atau 'pengajuan_kpm'
-  colNik: 'nik',                          // Nama kolom NIK di Supabase
-  colRegNumber: 'registration_number',    // Nama kolom Nomor Registrasi di Supabase
-  colName: 'employee_name',               // Nama kolom Nama Karyawan di Supabase
-  colHrdStatus: 'hrd_status',             // Nama kolom Status Approval HRD di Supabase
-  colQueueNumber: 'queue_number',         // Nama kolom Nomor Antrean di Supabase
-  colEstimatedMonth: 'estimated_month'    // Nama kolom Estimasi Bulan Proses di Supabase
+  tableName: 'ISI_NAMA_TABEL_DARI_SUPABASE', // Contoh: 'pengajuan_kpm'
+  colNik: 'nik',                             // Sesuaikan dengan nama kolom NIK di tabel
+  colRegNumber: 'registration_number',       // Sesuaikan dengan nama kolom No Registrasi
+  colName: 'employee_name',                  // Sesuaikan dengan nama kolom Nama Karyawan
+  colHrdStatus: 'hrd_status',                // Sesuaikan dengan nama kolom Status HRD
+  colQueueNumber: 'queue_number',            // Sesuaikan dengan nama kolom No Antrean
+  colEstimatedMonth: 'estimated_month'       // Sesuaikan dengan nama kolom Estimasi Bulan
 }
 // =========================================================================
 
